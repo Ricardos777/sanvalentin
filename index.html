@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>¿Querés ser mi San Valentín? 💗</title>
+  <style>
+    :root{
+      --bg1:#ff9a9e;
+      --bg2:#fad0c4;
+      --card:rgba(255,255,255,.95);
+      --ink:#2b2b2b;
+      --muted:#6b6b6b;
+      --accent:#e91e63;
+      --accent2:#f5576c;
+      --soft:#ffe5ec;
+      --line:rgba(233,30,99,.22);
+      --shadow:0 20px 60px rgba(0,0,0,.28);
+      --radius:20px;
+    }
+
+    *{ margin:0; padding:0; box-sizing:border-box; }
+    body{
+      font-family: ui-serif, Georgia, "Times New Roman", serif;
+      color:var(--ink);
+      min-height:100vh;
+      background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 100%);
+      padding:22px;
+      overflow-x:hidden;
+    }
+
+    .container{
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 34px;
+      position:relative;
+      isolation:isolate;
+    }
+
+    /* Glow suave detrás de la tarjeta principal */
+    .glow{
+      position:absolute;
+      inset:-2px;
+      border-radius: calc(var(--radius) + 2px);
+      background: radial-gradient(600px 200px at 20% 0%, rgba(233,30,99,.22), transparent 60%),
+                  radial-gradient(600px 240px at 80% 0%, rgba(245,87,108,.16), transparent 60%),
+                  radial-gradient(700px 260px at 50% 100%, rgba(233,30,99,.10), transparent 65%);
+      z-index:-1;
+      filter: blur(10px);
+      opacity:.9;
+    }
+
+    header{
+      display:grid;
+      gap:14px;
+      text-align:center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 22px;
+    }
+
+    .badge{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      justify-content:center;
+      width:fit-content;
+      margin:0 auto;
+      padding:10px 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(233,30,99,.12), rgba(245,87,108,.10));
+      border: 1px solid rgba(233,30,99,.22);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing:.2px;
+    }
+
+    h1{
+      font-size: clamp(2.0rem, 3.5vw, 3.0rem);
+      color: var(--accent);
+      line-height:1.1;
+      text-shadow: 2px 2px 10px rgba(233,30,99,.12);
+    }
+
+    .sub{
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height:1.45;
+      max-width: 70ch;
+      margin: 0 auto;
+    }
+
+    .name-row{
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--muted);
+      font-size:.95rem;
+    }
+
+    .name-pill{
+      padding:8px 12px;
+      border-radius:999px;
+      background:#fff;
+      border: 1px solid rgba(0,0,0,.06);
+      box-shadow: 0 8px 20px rgba(0,0,0,.06);
+    }
+
+    main{
+      display:grid;
+      gap: 18px;
+    }
+
+    .grid{
+      display:grid;
+      gap:18px;
+      grid-template-columns: 1.05fr .95fr;
+      align-items:start;
+    }
+
+    /* Responsive: en pantallas chicas se apila en una sola columna */
+    @media (max-width: 900px){
+      .grid{ grid-template-columns: 1fr; }
+      .container{ padding:22px; }
+    }
+
+    .card{
+      background:#fff;
+      border:1px solid rgba(233,30,99,.16);
+      border-radius: 16px;
+      padding:18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.08);
+    }
+
+    .card h2{
+      font-size: 1.25rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      letter-spacing:.2px;
+    }
+
+    .tiny{
+      color: var(--muted);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: .95rem;
+      line-height:1.5;
+    }
+
+    .love-note{
+      display:grid;
+      gap: 10px;
+      padding: 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(255,229,236,.85), rgba(255,255,255,.95));
+      border:1px solid rgba(233,30,99,.18);
+    }
+
+    .love-note p{
+      font-size: 1.05rem;
+      line-height:1.65;
+    }
+
+    .strong{
+      color: var(--accent);
+      font-weight: 800;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    /* Lista de razones */
+    .reasons{
+      max-height: 360px;
+      overflow:auto;
+      padding-right: 6px;
+      margin-top: 8px;
+    }
+    .reason{
+      display:flex;
+      gap:10px;
+      padding:12px;
+      margin:10px 0;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--soft) 0%, #fff 70%);
+      border-left: 4px solid var(--accent2);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .reason:hover{
+      transform: translateX(8px);
+      box-shadow: 0 10px 24px rgba(245,87,108,.12);
+    }
+    .num{
+      min-width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display:grid;
+      place-items:center;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      box-shadow: 0 10px 24px rgba(233,30,99,.18);
+    }
+    .reason span{
+      line-height:1.45;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: .98rem;
+    }
+
+    /* Estilo tipo chat (inspirado en WhatsApp) */
+    .chat{
+      display:grid;
+      gap:10px;
+      padding: 12px;
+      background:
+        radial-gradient(circle at 20px 20px, rgba(0,0,0,.02), transparent 40%),
+        radial-gradient(circle at 80px 60px, rgba(0,0,0,.02), transparent 45%),
+        #fbfbfb;
+      border:1px solid rgba(0,0,0,.06);
+      border-radius: 16px;
+    }
+    .bubble{
+      width:fit-content;
+      max-width: 92%;
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height:1.35;
+      position:relative;
+    }
+    .me{
+      margin-left:auto;
+      background: linear-gradient(135deg, rgba(233,30,99,.12), rgba(245,87,108,.10));
+      border:1px solid rgba(233,30,99,.18);
+    }
+    .her{
+      margin-right:auto;
+      background:#fff;
+      border:1px solid rgba(0,0,0,.08);
+    }
+    .meta{
+      display:block;
+      margin-top:6px;
+      font-size:.78rem;
+      color: rgba(0,0,0,.45);
+    }
+
+    /* Botones (call to action) */
+    .cta{
+      display:grid;
+      gap: 12px;
+      text-align:center;
+      margin-top: 10px;
+    }
+    .btns{
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    button{
+      border:none;
+      border-radius: 999px;
+      padding: 14px 18px;
+      font-size: 1.05rem;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-weight: 900;
+      cursor:pointer;
+      transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+      box-shadow: 0 12px 28px rgba(0,0,0,.14);
+    }
+    .yes{
+      color:#fff;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    }
+    .yes:hover{ transform: translateY(-2px) scale(1.02); box-shadow: 0 16px 34px rgba(245,87,108,.26); }
+    .soft{
+      color: var(--ink);
+      background: linear-gradient(135deg, rgba(168,237,234,.9) 0%, rgba(254,214,227,.9) 100%);
+      opacity:.95;
+    }
+    .soft:hover{ transform: translateY(-2px); }
+
+    /* Bloque final que se muestra al darle "Sí" */
+    .final{
+      display:none;
+      margin-top: 14px;
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(233,30,99,.18);
+      background: linear-gradient(135deg, rgba(255,229,236,.9), rgba(255,255,255,.95));
+      text-align:center;
+      animation: pop .5s ease both;
+    }
+    @keyframes pop{
+      from{ opacity:0; transform: translateY(10px) scale(.98); }
+      to{ opacity:1; transform: translateY(0) scale(1); }
+    }
+    .final h3{
+      color: var(--accent);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+    .final p{
+      line-height:1.65;
+      font-size: 1.05rem;
+      margin: 0 auto;
+      max-width: 70ch;
+    }
+
+    /* Corazones que caen al confirmar */
+    .heart{
+      position:fixed;
+      top:-40px;
+      pointer-events:none;
+      z-index: 9999;
+      animation: fall linear forwards;
+      filter: drop-shadow(0 10px 14px rgba(0,0,0,.14));
+      opacity:.95;
+    }
+    @keyframes fall{
+      to{ transform: translateY(calc(100vh + 80px)) rotate(360deg); opacity: 0; }
+    }
+
+    footer{
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top:1px solid var(--line);
+      text-align:center;
+      color: var(--muted);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size:.92rem;
+      line-height:1.45;
+    }
+
+    /* Inputs para cambiar nombres (opcional) */
+    .inputs{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:center;
+      margin-top: 8px;
+    }
+    .inputs input{
+      padding: 10px 12px;
+      border-radius: 12px;
+      border:1px solid rgba(0,0,0,.10);
+      outline:none;
+      min-width: 220px;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-weight: 700;
+    }
+    .inputs input:focus{
+      border-color: rgba(233,30,99,.35);
+      box-shadow: 0 0 0 4px rgba(233,30,99,.10);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="glow"></div>
+
+    <header>
+      <div class="badge">💗 13 de febrero • Mi pregunta favorita</div>
+
+      <h1 id="title">Amor, ¿querés ser mi San Valentín?</h1>
+
+      <p class="sub">
+        El <span class="strong">14 tengo U</span>, pero eso no cambia nada: yo te quiero a vos.
+        No te prometo un plan específico, te prometo <span class="strong">mi intención real</span>:
+        salir contigo, verte, abrazarte, y hacerte sentir lo que sos para mí.
+      </p>
+
+      <div class="name-row">
+        <span class="name-pill">De: <strong id="fromName">Ricardo</strong></span>
+        <span class="name-pill">Para: <strong id="toName">Angelita</strong></span>
+      </div>
+
+      <div class="inputs" aria-label="Personalización (opcional)">
+        <input id="inputFrom" type="text" placeholder="Mi apode(opcional)" />
+        <input id="inputTo" type="text" placeholder="tu apode (opcional)" />
+      </div>
+    </header>
+
+    <main>
+      <section class="grid">
+        <div class="card">
+          <h2>Lo que amo de vos (de verdad)</h2>
+          <p class="tiny">
+            Esto no es “bonito por bonito”. Es lo que siento cuando pienso en vos: lo mucho que me importás,
+            lo bien que me hacés, y lo agradecido que estoy por tenerte.
+          </p>
+
+          <div class="reasons" id="reasons"></div>
+        </div>
+
+        <div class="card">
+          <h2>Nosotros, en nuestro idioma</h2>
+          <p class="tiny">
+            Un pedacito de cómo nos hablamos: simple, intenso, y bien nuestro.
+          </p>
+
+          <div class="chat" style="margin-top:12px;">
+            <div class="bubble me">
+              gracias a ti no puedo oír una noti de whatsapp sin pensar que eres tú
+              <span class="meta">yo</span>
+            </div>
+            <div class="bubble her">
+              AKHSJSHSJS TE AMO
+              <span class="meta">Angelita Chaifon</span>
+            </div>
+            <div class="bubble her">
+              siempre te escribo
+              <span class="meta">Angelita Chaifon</span>
+            </div>
+            <div class="bubble her">
+              siempre tenés un mensajito mío
+              <span class="meta">Angelita Chaifon</span>
+            </div>
+            <div class="bubble her">
+              yo pensaba que porque no me contestabas ya no te importaba
+              <span class="meta">Angelita Chaifon</span>
+            </div>
+            <div class="bubble me">
+              me importás y me encantás
+              <span class="meta">yo</span>
+            </div>
+            <div class="bubble me">
+              te amo muchito
+              <span class="meta">yo</span>
+            </div>
+            <div class="bubble her">
+              te amo muchito
+              <span class="meta">Angelita Chaifon</span>
+            </div>
+          </div>
+
+          <div class="love-note" style="margin-top:14px;">
+            <p>
+              <span class="strong">Amor,</span> cuando me hablás bonito se me cambia el día.
+              Me da risa porque hasta lo más simple se vuelve especial si sos vos.
+              Y sí: <span class="strong">yo te elijo</span>. Con lo bueno, con lo difícil, con todo.
+            </p>
+            <p class="tiny">
+              (Y no, no quiero hacer drama por el 14. Yo solo quiero que el 13 sea “nosotros”.)
+            </p>
+          </div>
+
+          <div class="cta">
+            <div class="btns">
+              <button class="yes" id="yesBtn" type="button">Sí, amor 💗</button>
+              <button class="soft" id="softBtn" type="button">Venite, leé esto otra vez ✨</button>
+            </div>
+
+            <div class="final" id="finalBox">
+              <h3>Entonces ya está: sos mi San Valentín 🫶</h3>
+              <p>
+                <strong id="finalName">Angelita</strong>, no necesito un plan perfecto para saber lo que quiero:
+                <span class="strong">vos</span>. Quiero salir contigo el 13 y que sintás lo segura, querida y
+                importante que sos para mí. Gracias por existir en mi vida. Te amo con todo. <br/>(ENVIA CAPTURA DE ESTE MOMENTO, POR FAVOR. LO QUIERO GUARDAR COMO UN TESORO.)
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Una promesa</h2>
+        <p style="line-height:1.7; font-size:1.05rem;">
+          Yo no soy perfecto para expresarme, pero con vos me nace intentarlo.
+          Te prometo cuidarte, respetarte, escucharte y elegirte. Te prometo que lo nuestro no es por costumbre:
+          es porque <span class="strong">me hacés feliz</span> y porque me encanta quién sos.
+        </p>
+      </section>
+
+      <footer>
+        Con todo mi amor, Ricardo. <br/>
+        (PD: Lo importante es que el 13 sea nuestro día.)
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // ====== Personalización de nombres (solo cambia el texto visual) ======
+    const inputFrom = document.getElementById("inputFrom");
+    const inputTo   = document.getElementById("inputTo");
+    const fromName  = document.getElementById("fromName");
+    const toName    = document.getElementById("toName");
+    const finalName = document.getElementById("finalName");
+    const title     = document.getElementById("title");
+
+    // Aplica los nombres en los lugares donde aparecen (si no escriben nada, usa valores por defecto)
+    function applyNames(){
+      const f = (inputFrom.value || "Ricardo").trim();
+      const t = (inputTo.value   || "Angelita").trim();
+
+      fromName.textContent = f;
+      toName.textContent = t;
+      finalName.textContent = t;
+
+      // El título lo dejo fijo para que suene natural
+      title.textContent = "Amor, ¿querés ser mi San Valentín?";
+    }
+
+    // Cada vez que se escribe en los inputs, se actualiza en pantalla
+    inputFrom.addEventListener("input", applyNames);
+    inputTo.addEventListener("input", applyNames);
+
+    // ====== Lista de razones (se renderiza automático) ======
+    const reasons = [
+      "Porque me importás de verdad, no por ratos.",
+      "Porque tu forma de querer es preciosa y se siente real.",
+      "Porque cuando me decís algo bonito, se me reinicia el mundo.",
+      "Porque tu risa se me queda pegada en la cabeza (en el buen sentido).",
+      "Porque me encanta cómo sos conmigo: tierna, directa, y auténtica.",
+      "Porque vos sí me hacés sentir amado.",
+      "Porque me das paz, incluso cuando el día está pesado.",
+      "Porque me gusta que seamos bien nosotros, sin poses.",
+      "Porque tu presencia cambia el ambiente, como si todo se ordenara.",
+      "Porque me encanta tu manera de hablarme: simple y profunda.",
+      "Porque me gusta cuidarte y que te sintás segura conmigo.",
+      "Porque sos mi debilidad más bonita.",
+      "Porque cuando te leo, hasta una notificación me alegra.",
+      "Porque con vos me nace ser mejor sin que me lo exijás.",
+      "Porque me encanta cómo te emocionás por cosas pequeñas.",
+      "Porque tu corazón es enorme (y eso se nota).",
+      "Porque sos la mujer más hermosa que he visto y conocido.",
+      "Porque me gusta tu forma de pensar y tu carácter.",
+      "Porque me encanta que siempre tengamos un mensajito, aunque sea chiquito.",
+      "Porque contigo lo normal se vuelve especial.",
+      "Porque te admiro más de lo que digo.",
+      "Porque me encantás. Así, sin explicación larga.",
+      "Porque me hacés sentir orgulloso de amar bonito.",
+      "Porque sos mi lugar favorito.",
+      "Porque me gusta cómo te elegís y también cómo me elegís.",
+      "Porque en serio sos lo mejor que me ha pasado."
+    ];
+
+    // Pinta la lista en el contenedor (para no escribirlos a mano en el HTML)
+    const reasonsBox = document.getElementById("reasons");
+    reasons.forEach((txt, i) => {
+      const row = document.createElement("div");
+      row.className = "reason";
+      row.innerHTML = `<div class="num">${i+1}</div><span>${txt}</span>`;
+      reasonsBox.appendChild(row);
+    });
+
+    // ====== Botones y comportamiento final ======
+    const yesBtn = document.getElementById("yesBtn");
+    const softBtn = document.getElementById("softBtn");
+    const finalBox = document.getElementById("finalBox");
+
+    // Lanza varios corazones con un pequeño delay para que se vea "en cadena"
+    function burstHearts(count=26){
+      for(let i=0;i<count;i++){
+        setTimeout(() => createHeart(), i*55);
+      }
+    }
+
+    // Crea un corazón flotante y lo deja caer
+    function createHeart(){
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.textContent = Math.random() > 0.5 ? "💗" : "💘";
+
+      const size = 18 + Math.random()*22;
+      h.style.left = (Math.random()*window.innerWidth) + "px";
+      h.style.fontSize = size + "px";
+      h.style.animationDuration = (2.2 + Math.random()*2.2) + "s";
+
+      document.body.appendChild(h);
+
+      // Limpieza: cuando termina, lo quitamos del DOM
+      setTimeout(() => h.remove(), 5200);
+    }
+
+    // Botón "Sí": muestra el bloque final + lluvia de corazones
+    yesBtn.addEventListener("click", () => {
+      applyNames();
+      finalBox.style.display = "block";
+      burstHearts(34);
+      finalBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    // Botón suave: vuelve arriba y tira unos corazoncitos (solo por estética)
+    softBtn.addEventListener("click", () => {
+      burstHearts(14);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Arranque inicial
+    applyNames();
+  </script>
+</body>
+</html>
